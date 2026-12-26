@@ -245,7 +245,9 @@ export class McpRelayService {
               }
             }
 
-            // an instance on another Postiz version can answer in another shape
+            // an instance on another Postiz version can answer in another shape:
+            // a field added to an existing outputSchema has to be optional, the
+            // instances released before it don't send it
             const check = await tool.outputSchema['~standard']?.validate(output);
             if (check?.issues) {
               return this.failure(
