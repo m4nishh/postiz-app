@@ -99,12 +99,14 @@ Pass "includeAttachments": true to also get each post's "attachments" (media alr
               error: z
                 .string()
                 .nullable()
+                .optional()
                 .describe(
                   'Curated failure message for errored posts, null otherwise'
                 ),
               note: z
                 .string()
                 .nullable()
+                .optional()
                 .describe(
                   'Something the user should know about a published post (e.g. why its comments were not posted), null otherwise'
                 ),
@@ -119,6 +121,7 @@ Pass "includeAttachments": true to also get each post's "attachments" (media alr
               integrationPicture: z
                 .string()
                 .nullable()
+                .optional()
                 .describe("The channel's profile picture URL, null when it has none"),
               attachments: z
                 .array(
@@ -138,10 +141,16 @@ Pass "includeAttachments": true to also get each post's "attachments" (media alr
                 ),
             })
           ),
-          total: z.number().describe('Number of posts in the window'),
-          page: z.number(),
-          limit: z.number().describe('Posts per page'),
-          hasMore: z.boolean().describe('True if there are more pages'),
+          total: z
+            .number()
+            .optional()
+            .describe('Number of posts in the window'),
+          page: z.number().optional(),
+          limit: z.number().optional().describe('Posts per page'),
+          hasMore: z
+            .boolean()
+            .optional()
+            .describe('True if there are more pages'),
         }),
       }),
       execute: async (inputData, context) => {

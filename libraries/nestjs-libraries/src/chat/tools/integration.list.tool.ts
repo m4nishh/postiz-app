@@ -51,6 +51,7 @@ export class IntegrationListTool implements AgentToolInterface {
             platform: z.string(),
             reconnectSuggested: z
               .boolean()
+              .optional()
               .describe(
                 'True when reconnecting the channel adds features released after it was connected, see the Postiz calendar'
               ),
